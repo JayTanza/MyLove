@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Story</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        background: linear-gradient(
+          135deg,
+          #fef9f3 0%,
+          #fce4ec 50%,
+          #e8f5f9 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Falling leaves and flowers animation */
+      .falling-element {
+        position: fixed;
+        top: -50px;
+        width: 35px;
+        height: 35px;
+        pointer-events: none;
+        opacity: 0;
+        animation: fall linear infinite;
+        z-index: 1;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+
+      @keyframes fall {
+        0% {
+          top: -50px;
+          opacity: 0;
+          transform: translateX(0) rotate(0deg) scale(1);
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateX(50px) rotate(180deg) scale(1.2);
+        }
+        90% {
+          opacity: 0.9;
+        }
+        100% {
+          top: 110vh;
+          opacity: 0;
+          transform: translateX(100px) rotate(360deg) scale(0.8);
+        }
+      }
+
+      /* Sparkle effect */
+      .sparkle {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: radial-gradient(circle, #fff 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkleAnim 2s ease-in-out infinite;
+        opacity: 0;
+        z-index: 1;
+      }
+
+      @keyframes sparkleAnim {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+        position: relative;
+        z-index: 10;
+      }
+
+      .book-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      /* Decorative leaves around the book */
+      .corner-leaf {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        opacity: 0.4;
+        animation: float 4s ease-in-out infinite;
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+      }
+
+      .corner-leaf.top-left {
+        top: -35px;
+        left: -35px;
+        animation-delay: 0s;
+      }
+
+      .corner-leaf.top-right {
+        top: -35px;
+        right: -35px;
+        animation-delay: 1s;
+      }
+
+      .corner-leaf.bottom-left {
+        bottom: -35px;
+        left: -35px;
+        animation-delay: 2s;
+      }
+
+      .corner-leaf.bottom-right {
+        bottom: -35px;
+        right: -35px;
+        animation-delay: 3s;
+      }
+
+      .book {
+        position: relative;
+        width: 100%;
+        max-width: 800px;
+        height: 500px;
+        background: linear-gradient(145deg, #fffef7 0%, #fef9f3 100%);
+        border: 3px solid #d4a574;
+        border-radius: 12px;
+        box-shadow: 0 15px 50px rgba(212, 165, 116, 0.3),
+          0 5px 15px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        display: flex;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+
+      .book:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(212, 165, 116, 0.4),
+          0 10px 20px rgba(0, 0, 0, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .page {
+        flex: 1;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        opacity: 0;
+        transform: translateX(30px);
+        animation: fadeIn 0.8s ease forwards;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .page-left {
+        border-right: 2px solid #f5e6d3;
+        background: linear-gradient(to right, #fffef9 0%, #fefbf5 100%);
+      }
+
+      .page-decoration {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        opacity: 0.3;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+      }
+
+      .page-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .page-title {
+        font-size: 30px;
+        background: linear-gradient(
+          135deg,
+          #c4896f 0%,
+          #d4a574 50%,
+          #e6b88a 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 15px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-shadow: 0 2px 4px rgba(196, 137, 111, 0.2);
+      }
+
+      .page-date {
+        font-size: 14px;
+        color: #c4896f;
+        font-style: italic;
+        margin-bottom: 30px;
+        letter-spacing: 0.8px;
+      }
+
+      .page-text {
+        font-size: 16px;
+        line-height: 2;
+        color: #5d4e45;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .heart {
+        color: #e88ca7;
+        display: inline-block;
+        animation: heartbeat 2s ease-in-out infinite;
+        filter: drop-shadow(0 2px 3px rgba(232, 140, 167, 0.4));
+        font-size: 1.1em;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.15);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-15px) rotate(8deg);
+        }
+      }
+
+      .page-number {
+        position: absolute;
+        bottom: 25px;
+        font-size: 13px;
+        color: #d4a574;
+        letter-spacing: 1.5px;
+        font-weight: bold;
+      }
+
+      .page-left .page-number {
+        left: 40px;
+      }
+
+      .page-right .page-number {
+        right: 40px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #fef9f3 0%, #fce4ec 100%);
+        border: 2px solid #d4a574;
+        padding: 14px 40px;
+        font-size: 15px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        font-family: "Georgia", serif;
+        color: #c4896f;
+        letter-spacing: 1.5px;
+        font-weight: bold;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(212, 165, 116, 0.2);
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e6b88a 0%, #d4a574 100%);
+        transform: translate(-50%, -50%);
+        transition: width 0.5s ease, height 0.5s ease;
+        z-index: -1;
+      }
+
+      .btn:hover:not(:disabled)::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .btn:hover:not(:disabled) {
+        color: #fffef7;
+        border-color: #c4896f;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+      }
+
+      .btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 1000px) {
+        .book {
+          flex-direction: column;
+          height: auto;
+        }
+
+        .page {
+          padding: 35px 25px;
+          min-height: 400px;
+        }
+
+        .page-left {
+          border-right: none;
+        }
+
+        .page-right {
+          display: none;
+        }
+
+        .page-title {
+          font-size: 24px;
+        }
+
+        .page-text {
+          font-size: 14px;
+        }
+
+        .controls {
+          gap: 25px;
+        }
+
+        .btn {
+          padding: 12px 30px;
+          font-size: 13px;
+        }
+
+        .corner-leaf {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Falling elements container -->
+    <div id="fallingElements"></div>
+    <div id="sparkles"></div>
+
+    <div class="container">
+      <div class="book-wrapper">
+        <!-- Corner decorative elements -->
+        <svg
+          class="corner-leaf top-left"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M50 10 Q70 30 60 50 Q50 70 30 60 Q10 50 20 30 Q30 10 50 10"
+            fill="#d4a574"
+            opacity="0.7"
+          />
+          <circle cx="50" cy="40" r="3" fill="#e6b88a" />
+        </svg>
+        <svg
+          class="corner-leaf top-right"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="50" cy="50" r="10" fill="#e88ca7" />
+          <circle cx="35" cy="42" r="8" fill="#f4a6bd" />
+          <circle cx="65" cy="42" r="8" fill="#f4a6bd" />
+          <circle cx="50" cy="30" r="9" fill="#f0c4d0" />
+          <circle cx="50" cy="70" r="9" fill="#f0c4d0" />
+          <circle cx="40" cy="60" r="7" fill="#fde0e5" />
+          <circle cx="60" cy="60" r="7" fill="#fde0e5" />
+        </svg>
+
+        <div class="book">
+          <div class="page page-left" id="leftPage">
+            <svg
+              class="page-decoration"
+              style="top: 15px; left: 15px"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M50 20 Q60 40 50 60 Q40 80 20 70 Q10 60 15 40 Q20 20 50 20"
+                fill="#e6b88a"
+              />
+              <circle cx="35" cy="45" r="4" fill="#d4a574" />
+            </svg>
+            <div class="page-content">
+              <div class="page-title" id="leftTitle">Our Story Begins</div>
+              <div class="page-date" id="leftDate">The First Chapter</div>
+              <div class="page-text" id="leftText">
+                Every love story is beautiful, but ours is my favorite.
+                <span class="heart">♥</span>
+              </div>
+              <div class="page-number" id="leftPageNum">1</div>
+            </div>
+            <svg
+              class="page-decoration"
+              style="bottom: 15px; right: 15px"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="50" cy="50" r="6" fill="#e88ca7" />
+              <circle cx="45" cy="42" r="5" fill="#f4a6bd" />
+              <circle cx="55" cy="42" r="5" fill="#f4a6bd" />
+            </svg>
+          </div>
+          <div class="page page-right" id="rightPage">
+            <svg
+              class="page-decoration"
+              style="top: 15px; right: 15px"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="50" cy="50" r="7" fill="#8ec5d4" />
+              <circle cx="40" cy="45" r="6" fill="#a8dae8" />
+              <circle cx="60" cy="45" r="6" fill="#a8dae8" />
+              <circle cx="50" cy="38" r="6" fill="#c4eaf5" />
+            </svg>
+            <div class="page-content">
+              <div class="page-title" id="rightTitle">The Day We Met</div>
+              <div class="page-date" id="rightDate">
+                A Moment That Changed Everything
+              </div>
+              <div class="page-text" id="rightText">
+                From the moment our eyes met, I knew something magical was
+                beginning. <span class="heart">♥</span>
+              </div>
+              <div class="page-number" id="rightPageNum">2</div>
+            </div>
+            <svg
+              class="page-decoration"
+              style="bottom: 15px; left: 15px"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M50 10 Q80 30 70 60 Q60 90 40 80 Q20 70 30 40 Q40 10 50 10"
+                fill="#d4a574"
+              />
+              <circle cx="50" cy="50" r="5" fill="#e6b88a" />
+            </svg>
+          </div>
+        </div>
+
+        <svg
+          class="corner-leaf bottom-left"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle cx="50" cy="50" r="9" fill="#daa8e8" />
+          <circle cx="38" cy="46" r="7" fill="#e8c4f0" />
+          <circle cx="62" cy="46" r="7" fill="#e8c4f0" />
+          <circle cx="50" cy="35" r="8" fill="#f0d4f5" />
+          <circle cx="44" cy="62" r="6" fill="#f8e8fc" />
+          <circle cx="56" cy="62" r="6" fill="#f8e8fc" />
+        </svg>
+        <svg
+          class="corner-leaf bottom-right"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M50 10 Q80 25 75 50 Q70 75 50 85 Q30 75 25 50 Q20 25 50 10"
+            fill="#c4896f"
+            opacity="0.7"
+          />
+          <circle cx="50" cy="50" r="4" fill="#d4a574" />
+          <circle cx="45" cy="40" r="3" fill="#e6b88a" />
+        </svg>
+      </div>
+      <div class="controls">
+        <button class="btn" id="prevBtn" onclick="previousPage()">
+          ← Previous
+        </button>
+        <button class="btn" id="nextBtn" onclick="nextPage()">Next →</button>
+      </div>
+    </div>
+
+    <script>
+      const memories = [
+        {
+          left: {
+            title: "Our Story Begins",
+            date: "The First Chapter",
+            text: "Every love story is beautiful, but ours is my favorite. This book holds the precious memories we've created together. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "The Day We Met",
+            date: "A Moment That Changed Everything",
+            text: "From the moment our eyes met, I knew something magical was beginning. You walked into my life and made it infinitely better. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our First Date",
+            date: "The Beginning of Forever",
+            text: "I was nervous, excited, and hopeful all at once. The way you smiled that day is forever etched in my memory. Time flew by as we talked for hours. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Falling in Love",
+            date: "When I Knew For Sure",
+            text: "There was a moment when I realized I was completely in love with you. It wasn't dramatic or planned - it was in the quiet moments, the laughter, the understanding. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our First Kiss",
+            date: "A Memory Sealed Forever",
+            text: "Time stood still when our lips first met. My heart raced, and in that perfect moment, I knew that this was just the beginning of something extraordinary. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Learning About You",
+            date: "Discovering Your Heart",
+            text: "Every conversation revealed something new and wonderful about you. Your dreams, your fears, your quirks - I fell in love with every single part of who you are. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our Adventures",
+            date: "Exploring Life Together",
+            text: "Every journey with you is an adventure. Whether we're traveling to new places or just sitting at home, being with you makes everything special. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Late Night Talks",
+            date: "When the World Was Ours",
+            text: "Those endless conversations under the stars, sharing our hopes and fears. You listened with your whole heart, and I knew I'd found my soulmate. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "The Proposal",
+            date: "When I Asked Forever",
+            text: "My hands were shaking, my heart was pounding, but when I saw your tears of joy and heard you say yes, it was the happiest moment of my life. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Planning Our Future",
+            date: "Building Dreams Together",
+            text: "From picking out home decor to planning adventures, every decision we made together brought us closer. Our future was taking shape, one dream at a time. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our Wedding Day",
+            date: "The Day We Became One",
+            text: "Walking down the aisle toward you, I saw my entire future in your eyes. Saying 'I do' was the easiest and most important thing I've ever said. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "First Dance",
+            date: "Dancing Into Forever",
+            text: "Holding you close as our song played, the world melted away. It was just us, beginning our journey as husband and wife, dancing into our forever. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "The Little Things",
+            date: "What Makes Us Special",
+            text: "It's the small moments I treasure most - your morning smile, the way you laugh at my jokes, how you hold my hand. These are the memories I hold closest to my heart. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Overcoming Challenges",
+            date: "Stronger Together",
+            text: "We've faced storms together, and each one has only made us stronger. Your hand in mine gives me the courage to face anything life throws our way. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Growing Together",
+            date: "Building Our Life",
+            text: "We've grown so much together, supporting each other through challenges and celebrating every victory. You make me want to be better every single day. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Everyday Magic",
+            date: "Finding Joy in the Ordinary",
+            text: "Making breakfast together, lazy Sunday mornings, grocery shopping - you turn the mundane into magic. Every ordinary day with you is extraordinary. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Our Dreams",
+            date: "Looking to the Future",
+            text: "I'm so excited for all the memories we haven't made yet. For all the sunrises and sunsets we'll share, all the dreams we'll chase together. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "Growing Old Together",
+            date: "Our Beautiful Future",
+            text: "I can't wait to grow old with you, to see your smile every morning for the rest of my life, to create a lifetime of memories that we'll cherish together. <span class='heart'>♥</span>",
+          },
+        },
+        {
+          left: {
+            title: "Forever Grateful",
+            date: "Thank You",
+            text: "Thank you for being my partner, my best friend, my love. Thank you for every laugh, every hug, every moment. You are my greatest blessing. <span class='heart'>♥</span>",
+          },
+          right: {
+            title: "To My Wife",
+            date: "With All My Love",
+            text: "This book may have pages, but our story has no ending. I promise to love you today, tomorrow, and for all the days that follow. Forever yours. <span class='heart'>♥</span><span class='heart'>♥</span><span class='heart'>♥</span>",
+          },
+        },
+      ];
+
+      let currentPage = 0;
+      let allPages = []; // Flattened array of all individual pages
+
+      // Flatten the memories into individual pages for mobile
+      memories.forEach((spread) => {
+        allPages.push(spread.left);
+        allPages.push(spread.right);
+      });
+
+      // Flower colors palette
+      const flowerColors = [
+        ["#e88ca7", "#f4a6bd", "#f0c4d0", "#fde0e5"], // Pink tones
+        ["#daa8e8", "#e8c4f0", "#f0d4f5", "#f8e8fc"], // Purple tones
+        ["#8ec5d4", "#a8dae8", "#c4eaf5", "#e0f5fa"], // Blue tones
+        ["#f4d4a8", "#f8e4c4", "#fcf0d4", "#fef8e8"], // Peach tones
+        ["#f4a8c4", "#f8c4d4", "#fcd4e4", "#fee8f0"], // Rose tones
+        ["#c4d4f4", "#d4e4f8", "#e4f0fc", "#f0f8fe"], // Sky blue tones
+      ];
+
+      const leafColors = [
+        ["#d4a574", "#e6b88a"], // Golden brown
+        ["#c4896f", "#d49a85"], // Warm brown
+        ["#b8a88c", "#d4c4a8"], // Beige
+        ["#a8c4a8", "#c4d4c4"], // Soft green
+      ];
+
+      // Create falling element with varied colors
+      function createFallingElement() {
+        const container = document.getElementById("fallingElements");
+        const element = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg"
+        );
+        element.classList.add("falling-element");
+        element.setAttribute("viewBox", "0 0 100 100");
+
+        const isFlower = Math.random() > 0.4; // 60% flowers, 40% leaves
+
+        if (isFlower) {
+          const colorPalette =
+            flowerColors[Math.floor(Math.random() * flowerColors.length)];
+          const flowerType = Math.floor(Math.random() * 3);
+
+          if (flowerType === 0) {
+            // 5-petal flower
+            element.innerHTML = `
+                        <circle cx="50" cy="50" r="8" fill="${colorPalette[0]}"/>
+                        <circle cx="35" cy="42" r="7" fill="${colorPalette[1]}"/>
+                        <circle cx="65" cy="42" r="7" fill="${colorPalette[1]}"/>
+                        <circle cx="50" cy="30" r="7" fill="${colorPalette[2]}"/>
+                        <circle cx="50" cy="70" r="7" fill="${colorPalette[2]}"/>
+                        <circle cx="50" cy="50" r="4" fill="#ffd700"/>
+                    `;
+          } else if (flowerType === 1) {
+            // 6-petal flower
+            element.innerHTML = `
+                        <circle cx="50" cy="50" r="9" fill="${colorPalette[0]}"/>
+                        <circle cx="35" cy="42" r="8" fill="${colorPalette[1]}"/>
+                        <circle cx="65" cy="42" r="8" fill="${colorPalette[1]}"/>
+                        <circle cx="50" cy="28" r="8" fill="${colorPalette[2]}"/>
+                        <circle cx="38" cy="60" r="7" fill="${colorPalette[3]}"/>
+                        <circle cx="62" cy="60" r="7" fill="${colorPalette[3]}"/>
+                        <circle cx="50" cy="50" r="5" fill="#ffeb3b"/>
+                    `;
+          } else {
+            // Simple 4-petal flower
+            element.innerHTML = `
+                        <circle cx="50" cy="50" r="7" fill="${colorPalette[0]}"/>
+                        <circle cx="38" cy="50" r="6" fill="${colorPalette[1]}"/>
+                        <circle cx="62" cy="50" r="6" fill="${colorPalette[1]}"/>
+                        <circle cx="50" cy="38" r="6" fill="${colorPalette[2]}"/>
+                        <circle cx="50" cy="62" r="6" fill="${colorPalette[2]}"/>
+                        <circle cx="50" cy="50" r="3" fill="#fff176"/>
+                    `;
+          }
+        } else {
+          const leafPalette =
+            leafColors[Math.floor(Math.random() * leafColors.length)];
+          const leafType = Math.floor(Math.random() * 2);
+
+          if (leafType === 0) {
+            element.innerHTML = `
+                        <path d="M50 10 Q70 30 65 55 Q60 80 40 75 Q20 70 25 45 Q30 20 50 10" fill="${leafPalette[0]}"/>
+                        <path d="M50 15 Q65 30 62 50 Q58 70 45 68 Q30 66 33 46 Q36 26 50 15" fill="${leafPalette[1]}" opacity="0.7"/>
+                    `;
+          } else {
+            element.innerHTML = `
+                        <path d="M50 20 Q65 35 62 55 Q58 75 42 72 Q25 69 28 50 Q32 30 50 20" fill="${leafPalette[0]}"/>
+                        <line x1="50" y1="25" x2="50" y2="70" stroke="${leafPalette[1]}" stroke-width="2"/>
+                    `;
+          }
+        }
+
+        const startPosition = Math.random() * window.innerWidth;
+        const duration = 10 + Math.random() * 8;
+        const delay = Math.random() * 3;
+
+        element.style.left = startPosition + "px";
+        element.style.animationDuration = duration + "s";
+        element.style.animationDelay = delay + "s";
+
+        container.appendChild(element);
+
+        setTimeout(() => {
+          element.remove();
+        }, (duration + delay) * 1000);
+      }
+
+      // Create sparkles
+      function createSparkle() {
+        const container = document.getElementById("sparkles");
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        const delay = Math.random() * 2;
+
+        sparkle.style.left = x + "px";
+        sparkle.style.top = y + "px";
+        sparkle.style.animationDelay = delay + "s";
+
+        container.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 2000 + delay * 1000);
+      }
+
+      // Create initial falling elements
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => createFallingElement(), i * 500);
+      }
+
+      // Create initial sparkles
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => createSparkle(), i * 800);
+      }
+
+      // Continuously create new falling elements
+      setInterval(() => {
+        createFallingElement();
+      }, 2500);
+
+      // Continuously create sparkles
+      setInterval(() => {
+        createSparkle();
+      }, 3000);
+
+      function updatePages() {
+        const leftPage = document.getElementById("leftPage");
+        const rightPage = document.getElementById("rightPage");
+
+        leftPage.style.animation = "none";
+        rightPage.style.animation = "none";
+
+        void leftPage.offsetWidth;
+        void rightPage.offsetWidth;
+
+        const isMobile = window.innerWidth <= 1000;
+
+        if (isMobile) {
+          // Mobile: show one page at a time
+          const page = allPages[currentPage];
+          document.getElementById("leftTitle").textContent = page.title;
+          document.getElementById("leftDate").textContent = page.date;
+          document.getElementById("leftText").innerHTML = page.text;
+          document.getElementById("leftPageNum").textContent = currentPage + 1;
+        } else {
+          // Desktop: show two pages (spread)
+          const spreadIndex = Math.floor(currentPage / 2);
+          const current = memories[spreadIndex];
+
+          document.getElementById("leftTitle").textContent = current.left.title;
+          document.getElementById("leftDate").textContent = current.left.date;
+          document.getElementById("leftText").innerHTML = current.left.text;
+          document.getElementById("leftPageNum").textContent =
+            spreadIndex * 2 + 1;
+
+          document.getElementById("rightTitle").textContent =
+            current.right.title;
+          document.getElementById("rightDate").textContent = current.right.date;
+          document.getElementById("rightText").innerHTML = current.right.text;
+          document.getElementById("rightPageNum").textContent =
+            spreadIndex * 2 + 2;
+        }
+
+        leftPage.style.animation = "fadeIn 0.8s ease forwards";
+        rightPage.style.animation = "fadeIn 0.8s ease forwards";
+
+        // Update button states
+        if (isMobile) {
+          document.getElementById("prevBtn").disabled = currentPage === 0;
+          document.getElementById("nextBtn").disabled =
+            currentPage === allPages.length - 1;
+        } else {
+          const spreadIndex = Math.floor(currentPage / 2);
+          document.getElementById("prevBtn").disabled = spreadIndex === 0;
+          document.getElementById("nextBtn").disabled =
+            spreadIndex === memories.length - 1;
+        }
+      }
+
+      function nextPage() {
+        const isMobile = window.innerWidth <= 1000;
+
+        if (isMobile) {
+          if (currentPage < allPages.length - 1) {
+            currentPage++;
+            updatePages();
+          }
+        } else {
+          const spreadIndex = Math.floor(currentPage / 2);
+          if (spreadIndex < memories.length - 1) {
+            currentPage = (spreadIndex + 1) * 2;
+            updatePages();
+          }
+        }
+      }
+
+      function previousPage() {
+        const isMobile = window.innerWidth <= 1000;
+
+        if (isMobile) {
+          if (currentPage > 0) {
+            currentPage--;
+            updatePages();
+          }
+        } else {
+          const spreadIndex = Math.floor(currentPage / 2);
+          if (spreadIndex > 0) {
+            currentPage = (spreadIndex - 1) * 2;
+            updatePages();
+          }
+        }
+      }
+
+      // Handle window resize
+      window.addEventListener("resize", () => {
+        const isMobile = window.innerWidth <= 1000;
+        if (isMobile) {
+          // Keep current page position when switching to mobile
+        } else {
+          // Adjust to spread view when switching to desktop
+          currentPage = Math.floor(currentPage / 2) * 2;
+        }
+        updatePages();
+      });
+
+      updatePages();
+    </script>
+  </body>
+</html>
